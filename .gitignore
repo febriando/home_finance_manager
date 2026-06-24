@@ -1,0 +1,8 @@
+.agents
+.brain
+/.agents
+/.brain
+scratch
+/scratch
+*.log
+.env

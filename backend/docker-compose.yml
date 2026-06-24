@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: hfm-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: home_finance_manager
+      MYSQL_USER: hfm_user
+      MYSQL_PASSWORD: hfm_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - hfm-db-data:/var/lib/mysql
+
+volumes:
+  hfm-db-data:
