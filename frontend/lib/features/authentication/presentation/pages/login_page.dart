@@ -88,7 +88,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   Text(
                     'Kelola keuangan rumah tangga secara instan',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.slate.shade500,
+                      color: Colors.blueGrey,
                     ),
                     textAlign: TextAlign.center,
                   ),

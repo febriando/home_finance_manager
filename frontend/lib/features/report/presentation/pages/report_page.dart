@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:home_finance_manager/core/network/api_client.dart';
 import 'package:home_finance_manager/core/network/api_endpoints.dart';
@@ -281,7 +282,7 @@ class _ReportPageState extends State<ReportPage> {
           children: [
             Text(
               title,
-              style: const TextStyle(fontSize: 10, color: Colors.slate, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 10, color: Colors.blueGrey, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(

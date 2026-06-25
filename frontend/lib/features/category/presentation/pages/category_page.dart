@@ -177,7 +177,7 @@ class _CategoryPageState extends State<CategoryPage> {
                                 width: 2,
                               ),
                             ),
-                            child: Icon(icon, color: isSelected ? theme.primaryColor : Colors.slate),
+                            child: Icon(icon, color: isSelected ? theme.primaryColor : Colors.blueGrey),
                           ),
                         );
                       },

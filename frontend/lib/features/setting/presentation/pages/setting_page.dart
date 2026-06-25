@@ -90,8 +90,7 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     const Padding(
                       padding: EdgeInsets.only(left: 16.0, top: 16.0, bottom: 8.0),
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.slate),
-                      child: Text('Tampilan'),
+                      child: Text('Tampilan', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey)),
                     ),
                     SwitchListTile(
                       title: const Text('Mode Gelap (Dark Mode)'),
@@ -127,8 +126,7 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     const Padding(
                       padding: EdgeInsets.only(left: 16.0, top: 16.0, bottom: 8.0),
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.slate),
-                      child: Text('Sinkronisasi & Backup'),
+                      child: Text('Sinkronisasi & Backup', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey)),
                     ),
                     ListTile(
                       leading: const Icon(Icons.cloud_upload_outlined),
@@ -158,12 +156,12 @@ class _SettingPageState extends State<SettingPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: const [
-                      Text('Tentang Aplikasi', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.slate)),
+                      Text('Tentang Aplikasi', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey)),
                       SizedBox(height: 12),
                       Text('Home Finance Manager', style: TextStyle(fontWeight: FontWeight.bold)),
                       Text('Versi 1.0.0 (Production Stable)'),
                       SizedBox(height: 8),
-                      Text('Dibuat dengan Flutter & Golang menggunakan Clean Architecture.', style: TextStyle(fontSize: 12, color: Colors.slate)),
+                      Text('Dibuat dengan Flutter & Golang menggunakan Clean Architecture.', style: TextStyle(fontSize: 12, color: Colors.blueGrey)),
                     ],
                   ),
                 ),

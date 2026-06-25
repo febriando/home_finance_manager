@@ -155,7 +155,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                               radius: 50,
                               backgroundColor: theme.primaryColor.withOpacity(0.1),
                               backgroundImage: user.profilePicture != null
-                                  ? NetworkImage('http://localhost:8080${user.profilePicture}')
+                                  ? NetworkImage('${ApiEndpoints.host}${user.profilePicture}')
                                   : null,
                               child: user.profilePicture == null
                                   ? Icon(Icons.person, size: 50, color: theme.primaryColor)
@@ -173,7 +173,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                         ),
                         const SizedBox(height: 16),
                         Text(user.name, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        Text(user.email, style: const TextStyle(color: Colors.slate)),
+                        Text(user.email, style: const TextStyle(color: Colors.blueGrey)),
                         const SizedBox(height: 4),
                         Chip(
                           label: Text(user.role.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),

@@ -181,13 +181,13 @@ class AppDrawer extends StatelessWidget {
     return ListTile(
       leading: Icon(
         isActive ? activeIcon : icon,
-        color: isActive ? theme.primaryColor : Colors.slate.shade600,
+        color: isActive ? theme.primaryColor : Colors.blueGrey.shade600,
       ),
       title: Text(
         title,
         style: TextStyle(
           fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-          color: isActive ? theme.primaryColor : Colors.slate.shade800,
+          color: isActive ? theme.primaryColor : Colors.blueGrey.shade800,
         ),
       ),
       selected: isActive,

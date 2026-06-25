@@ -1,8 +1,10 @@
 class ApiEndpoints {
   ApiEndpoints._();
 
-  // For Android emulator, use 10.0.2.2 instead of localhost
-  static const String baseUrl = 'http://localhost:8080/api';
+  // For Android emulator, use 10.0.2.2 instead of localhost.
+  // For physical devices, use your computer's local IP address (e.g., 192.168.x.x).
+  static const String host = 'http://10.183.53.36:8080';
+  static const String baseUrl = '$host/api';
 
   // Auth
   static const String register = '/auth/register';

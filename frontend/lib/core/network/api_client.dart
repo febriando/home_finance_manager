@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:home_finance_manager/core/network/api_endpoints.dart';
+import 'package:home_finance_manager/core/network/sync_interceptor.dart';
 import 'package:home_finance_manager/core/storage/secure_storage.dart';
 
 class ApiClient {
@@ -17,6 +18,7 @@ class ApiClient {
       ),
     );
 
+    _dio.interceptors.add(SyncInterceptor());
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {

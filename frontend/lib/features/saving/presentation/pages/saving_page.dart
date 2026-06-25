@@ -127,7 +127,6 @@ class _SavingPageState extends State<SavingPage> {
                             initialDate: _selectedDeadline,
                             firstDate: DateTime.now().subtract(const Duration(days: 1)),
                             lastDate: DateTime(2100),
-                            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
                           );
                           if (date != null) {
                             setModalState(() => _selectedDeadline = date);
@@ -324,7 +323,7 @@ class _SavingPageState extends State<SavingPage> {
                               'Deadline: ${DateFormat('dd MMM yyyy').format(deadline)}',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: deadline.isBefore(DateTime.now()) && !isReached ? Colors.red : Colors.slate,
+                                color: deadline.isBefore(DateTime.now()) && !isReached ? Colors.red : Colors.blueGrey,
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -356,7 +355,7 @@ class _SavingPageState extends State<SavingPage> {
                               children: [
                                 Text(
                                   'Target: ${_currencyFormatter.format(target)}',
-                                  style: const TextStyle(fontSize: 12, color: Colors.slate),
+                                  style: const TextStyle(fontSize: 12, color: Colors.blueGrey),
                                 ),
                                 Text(
                                   '${progressPct.toStringAsFixed(0)}%',

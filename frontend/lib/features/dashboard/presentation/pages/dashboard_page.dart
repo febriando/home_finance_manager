@@ -324,11 +324,11 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
               children: [
                 Text(
                   'Limit: ${_currencyFormatter.format(_budgetBulan)}',
-                  style: const TextStyle(color: Colors.slate, fontSize: 12),
+                  style: const TextStyle(color: Colors.blueGrey, fontSize: 12),
                 ),
                 Text(
                   '${(progress * 100).toStringAsFixed(0)}% terpakai',
-                  style: const TextStyle(color: Colors.slate, fontSize: 12),
+                  style: const TextStyle(color: Colors.blueGrey, fontSize: 12),
                 ),
               ],
             ),
@@ -389,7 +389,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                     const SizedBox(width: 6),
                     Text(
                       '${stat['name']} (${_currencyFormatter.format(stat['nominal'])})',
-                      style: const TextStyle(fontSize: 11, color: Colors.slate),
+                      style: const TextStyle(fontSize: 11, color: Colors.blueGrey),
                     ),
                   ],
                 );
@@ -436,7 +436,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                                     axisSide: meta.axisSide,
                                     child: Text(
                                       _dailyChart[index]['label'] ?? '',
-                                      style: const TextStyle(fontSize: 9, color: Colors.slate),
+                                      style: const TextStyle(fontSize: 9, color: Colors.blueGrey),
                                     ),
                                   );
                                 }

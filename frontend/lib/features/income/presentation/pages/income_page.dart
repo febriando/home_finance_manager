@@ -191,7 +191,6 @@ class _IncomePageState extends State<IncomePage> {
                             initialDate: _selectedDate,
                             firstDate: DateTime(2000),
                             lastDate: DateTime(2100),
-                            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
                           );
                           if (date != null) {
                             setModalState(() => _selectedDate = date);
@@ -349,7 +348,6 @@ class _IncomePageState extends State<IncomePage> {
                           initialDateRange: _startDate != null && _endDate != null
                               ? DateTimeRange(start: _startDate!, end: _endDate!)
                               : null,
-                          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
                         );
                         if (range != null) {
                           setState(() {

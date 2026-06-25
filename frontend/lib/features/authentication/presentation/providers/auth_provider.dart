@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_finance_manager/core/network/api_client.dart';
 import 'package:home_finance_manager/core/network/api_endpoints.dart';
@@ -79,10 +81,22 @@ class AuthNotifier extends StateNotifier<AuthState> {
           errorMessage: response.data['message'] ?? 'Login gagal',
         );
       }
-    } catch (e) {
+    } catch (e, stack) {
+      if (kDebugMode) {
+        print('Login error: $e');
+        print(stack);
+      }
+      String msg = 'Koneksi gagal atau password salah';
+      if (e is DioException) {
+        if (e.response?.data != null && e.response?.data['message'] != null) {
+          msg = e.response?.data['message'];
+        } else if (e.message != null) {
+          msg = e.message!;
+        }
+      }
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Koneksi gagal atau password salah',
+        errorMessage: msg,
       );
     }
     return false;
@@ -115,10 +129,22 @@ class AuthNotifier extends StateNotifier<AuthState> {
           errorMessage: response.data['message'] ?? 'Pendaftaran gagal',
         );
       }
-    } catch (e) {
+    } catch (e, stack) {
+      if (kDebugMode) {
+        print('Register error: $e');
+        print(stack);
+      }
+      String msg = 'Koneksi gagal, silakan coba lagi';
+      if (e is DioException) {
+        if (e.response?.data != null && e.response?.data['message'] != null) {
+          msg = e.response?.data['message'];
+        } else if (e.message != null) {
+          msg = e.message!;
+        }
+      }
       state = state.copyWith(
         isLoading: false,
-        errorMessage: 'Koneksi gagal, silakan coba lagi',
+        errorMessage: msg,
       );
     }
     return false;

@@ -10,6 +10,8 @@ import (
 	"syscall"
 	"time"
 
+	"net"
+
 	"backend/config"
 	"backend/database"
 	"backend/internal/handler"
@@ -81,8 +83,22 @@ func main() {
 
 	// Start server in a goroutine
 	go func() {
+		addrs, err := net.InterfaceAddrs()
+		if err == nil {
+			for _, addr := range addrs {
+				if ipnet, ok := addr.(*net.IPNet); ok &&
+					!ipnet.IP.IsLoopback() &&
+					!ipnet.IP.IsLinkLocalUnicast() && // Menyaring IP 169.254.x.x
+					ipnet.IP.To4() != nil {
+					log.Printf("Server running at: http://%s:%s",
+						ipnet.IP.String(),
+						config.AppConfig.Port)
+				}
+			}
+		}
+
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			log.Fatalf("listen: %s\n", err)
+			log.Fatalf("listen: %v", err)
 		}
 	}()
 

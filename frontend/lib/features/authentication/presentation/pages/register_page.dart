@@ -91,7 +91,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   Text(
                     'Gabung dan atur keuangan keluarga Anda',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.slate.shade500,
+                      color: Colors.blueGrey,
                     ),
                     textAlign: TextAlign.center,
                   ),

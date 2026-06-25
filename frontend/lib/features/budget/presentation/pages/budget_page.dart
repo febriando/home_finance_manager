@@ -151,7 +151,7 @@ class _BudgetPageState extends State<BudgetPage> {
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
-                    onPressed: _categories.isEmpty ? null : () => _saveBudget(id: budget?['category_id']),
+                    onPressed: _categories.isEmpty ? null : () => _saveBudget(categoryId: budget?['category_id']),
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                     ),
@@ -410,7 +410,7 @@ class _BudgetPageState extends State<BudgetPage> {
                                     children: [
                                       Text(
                                         'Limit: ${_currencyFormatter.format(limit)}',
-                                        style: const TextStyle(fontSize: 12, color: Colors.slate),
+                                        style: const TextStyle(fontSize: 12, color: Colors.blueGrey),
                                       ),
                                       Text(
                                         '${progressPct.toStringAsFixed(0)}% terpakai',

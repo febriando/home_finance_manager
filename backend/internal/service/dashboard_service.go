@@ -1,6 +1,7 @@
 package service
 
 import (
+	"errors"
 	"sort"
 	"time"
 
@@ -212,7 +213,6 @@ func (s *dashboardService) GetReport(userID uint, reportType string, year int) (
 
 	// Sum general for report
 	var totalIncome, totalExpense float64
-	var err error
 
 	// We calculate total income & expense based on type
 	switch reportType {
