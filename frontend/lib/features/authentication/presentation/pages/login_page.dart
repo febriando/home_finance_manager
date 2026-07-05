@@ -76,6 +76,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Center(
+                    child: Image.asset(
+                      'assets/images/logo.png',
+                      height: 120,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
                   Text(
                     'Masuk Ke Akun',
                     style: theme.textTheme.headlineMedium?.copyWith(
