@@ -11,9 +11,26 @@ services:
       MYSQL_USER: hfm_user
       MYSQL_PASSWORD: hfm_password
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - hfm-db-data:/var/lib/mysql
+
+  api:
+    build: .
+    container_name: hfm-api
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=hfm_user
+      - DB_PASSWORD=hfm_password
+      - DB_NAME=home_finance_manager
+      - JWT_SECRET=supersecretjwtkeyforhomefinance123!
+      - JWT_REFRESH_SECRET=supersecretrefreshjwtkeyforhomefinance123!
+    depends_on:
+      - db
 
 volumes:
   hfm-db-data:

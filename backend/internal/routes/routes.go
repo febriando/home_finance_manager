@@ -26,7 +26,7 @@ func SetupRouter(
 	// Serve static upload directory
 	r.Static("/uploads", "./storage/uploads")
 
-	api := r.Group("/api")
+	api := r.Group("/api/v1")
 	{
 		// Auth routes
 		auth := api.Group("/auth")

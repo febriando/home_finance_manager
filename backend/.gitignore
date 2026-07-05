@@ -1,0 +1,15 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+build_check_bin
+
+# Env config
+.env
+
+# IDE / temp files
+.idea/
+.vscode/
+*.log
