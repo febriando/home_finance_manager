@@ -10,6 +10,8 @@ class ApiEndpoints {
   static const String register = '/auth/register';
   static const String login = '/auth/login';
   static const String refresh = '/auth/refresh';
+  static const String googleLogin = '/auth/google';
+  static const String resendVerification = '/auth/resend-verification';
 
   // Profile
   static const String profile = '/profile';

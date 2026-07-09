@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_finance_manager/core/network/api_client.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
+import 'package:family_kas/core/network/api_client.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
 import 'package:intl/intl.dart';
 
 class IncomePage extends StatefulWidget {
@@ -280,7 +280,7 @@ class _IncomePageState extends State<IncomePage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('HFM - Pemasukan')),
+      appBar: AppBar(title: const Text('Pemasukan')),
       drawer: const AppDrawer(currentRoute: '/incomes'),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showForm(),

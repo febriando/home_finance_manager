@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_finance_manager/core/network/api_client.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
+import 'package:family_kas/core/network/api_client.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
 import 'package:intl/intl.dart';
 
 class SavingPage extends StatefulWidget {
@@ -263,7 +263,7 @@ class _SavingPageState extends State<SavingPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('HFM - Target Tabungan')),
+      appBar: AppBar(title: const Text('Target Tabungan')),
       drawer: const AppDrawer(currentRoute: '/savings'),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showForm(),

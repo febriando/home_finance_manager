@@ -17,7 +17,7 @@ class LocalDatabase {
 
   Future<Database> _initDatabase() async {
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, 'home_finance_manager.db');
+    final path = join(dbPath, 'family_kas.db');
 
     return await openDatabase(
       path,

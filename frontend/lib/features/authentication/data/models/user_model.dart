@@ -11,6 +11,7 @@ class UserModel with _$UserModel {
     required String email,
     required String role,
     @JsonKey(name: 'profile_picture') String? profilePicture,
+    @JsonKey(name: 'is_verified') @Default(false) bool isVerified,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);

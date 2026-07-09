@@ -47,7 +47,8 @@ func main() {
 	notifRepo := repository.NewNotificationRepository(database.DB)
 
 	// Initialize Services
-	authService := service.NewAuthService(userRepo)
+	mailService := service.NewMailService()
+	authService := service.NewAuthService(userRepo, mailService)
 	categoryService := service.NewCategoryService(categoryRepo)
 	incomeService := service.NewIncomeService(incomeRepo, categoryRepo)
 	expenseService := service.NewExpenseService(expenseRepo, categoryRepo, budgetRepo, notifRepo)
@@ -63,6 +64,7 @@ func main() {
 	budgetHandler := handler.NewBudgetHandler(budgetService)
 	savingHandler := handler.NewSavingHandler(savingService)
 	dashboardHandler := handler.NewDashboardHandler(dashboardService)
+	adminHandler := handler.NewAdminHandler()
 
 	// Setup Router
 	router := routes.SetupRouter(
@@ -73,6 +75,7 @@ func main() {
 		budgetHandler,
 		savingHandler,
 		dashboardHandler,
+		adminHandler,
 	)
 
 	// Configure HTTP Server

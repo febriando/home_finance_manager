@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:home_finance_manager/core/network/api_client.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
+import 'package:family_kas/core/network/api_client.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
 import 'package:intl/intl.dart';
 
 class ReportPage extends StatefulWidget {
@@ -98,7 +98,7 @@ class _ReportPageState extends State<ReportPage> {
     final textTheme = theme.textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('HFM - Laporan Keuangan')),
+      appBar: AppBar(title: const Text('Laporan Keuangan')),
       drawer: const AppDrawer(currentRoute: '/reports'),
       body: Column(
         children: [

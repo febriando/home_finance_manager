@@ -144,3 +144,78 @@ func (h *AuthHandler) UploadAvatar(c *gin.Context) {
 
 	helper.JSONResponse(c, http.StatusOK, "Avatar uploaded successfully", gin.H{"url": webPath})
 }
+
+func (h *AuthHandler) GoogleLogin(c *gin.Context) {
+	var req dto.GoogleLoginRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		helper.ErrorResponse(c, http.StatusBadRequest, "Validation Error", []string{err.Error()})
+		return
+	}
+
+	res, err := h.authService.GoogleLogin(req)
+	if err != nil {
+		helper.ErrorResponse(c, http.StatusUnauthorized, err.Error(), nil)
+		return
+	}
+
+	helper.JSONResponse(c, http.StatusOK, "Login Google berhasil", res)
+}
+
+func (h *AuthHandler) VerifyEmail(c *gin.Context) {
+	token := c.Query("token")
+	if token == "" {
+		c.Data(http.StatusBadRequest, "text/html; charset=utf-8", []byte(`
+			<div style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+				<h1 style="color: #e53e3e;">Verifikasi Gagal</h1>
+				<p>Token verifikasi tidak ditemukan.</p>
+			</div>
+		`))
+		return
+	}
+
+	err := h.authService.VerifyEmail(token)
+	if err != nil {
+		c.Data(http.StatusBadRequest, "text/html; charset=utf-8", []byte(fmt.Sprintf(`
+			<div style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+				<h1 style="color: #e53e3e;">Verifikasi Gagal</h1>
+				<p>%s</p>
+			</div>
+		`, err.Error())))
+		return
+	}
+
+	c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(`
+		<!DOCTYPE html>
+		<html>
+		<head>
+			<meta charset="utf-8">
+			<title>Verifikasi Berhasil - FamilyKas</title>
+			<style>
+				body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+				.card { background: white; padding: 40px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; max-width: 400px; }
+				h1 { color: #0f2c59; margin-top: 0; }
+				p { color: #4a5568; line-height: 1.6; }
+			</style>
+		</head>
+		<body>
+			<div class="card">
+				<h1>Email Terverifikasi!</h1>
+				<p>Selamat, alamat email Anda telah berhasil diverifikasi. Sekarang Anda dapat menggunakan fitur sinkronisasi cloud dengan aman di aplikasi FamilyKas.</p>
+				<p style="font-size: 14px; color: #a0aec0; margin-top: 10px;">Anda dapat menutup halaman ini sekarang.</p>
+			</div>
+		</body>
+		</html>
+	`))
+}
+
+func (h *AuthHandler) ResendVerification(c *gin.Context) {
+	userID := c.MustGet("userID").(uint)
+
+	err := h.authService.ResendVerification(userID)
+	if err != nil {
+		helper.ErrorResponse(c, http.StatusBadRequest, err.Error(), nil)
+		return
+	}
+
+	helper.JSONResponse(c, http.StatusOK, "Email verifikasi baru berhasil dikirim", nil)
+}

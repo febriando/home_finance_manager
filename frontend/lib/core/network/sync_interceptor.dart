@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/storage/local_database.dart';
-import 'package:home_finance_manager/core/storage/secure_storage.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/storage/local_database.dart';
+import 'package:family_kas/core/storage/secure_storage.dart';
 
 class SyncInterceptor extends Interceptor {
   final LocalDatabase _localDb = LocalDatabase.instance;

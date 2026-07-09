@@ -2,9 +2,9 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:home_finance_manager/core/network/api_client.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
+import 'package:family_kas/core/network/api_client.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
 import 'package:intl/intl.dart';
 
 class DashboardPage extends ConsumerStatefulWidget {
@@ -147,7 +147,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('HFM - Dashboard'),
+        title: const Text('Dashboard'),
         actions: [
           IconButton(
             icon: Badge(

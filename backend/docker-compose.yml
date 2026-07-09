@@ -3,34 +3,34 @@ version: '3.8'
 services:
   db:
     image: mysql:8.0
-    container_name: hfm-mysql
+    container_name: family_kas-mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: home_finance_manager
-      MYSQL_USER: hfm_user
-      MYSQL_PASSWORD: hfm_password
+      MYSQL_DATABASE: family_kas
+      MYSQL_USER: family_kas_user
+      MYSQL_PASSWORD: family_kas_password
     ports:
       - "3307:3306"
     volumes:
-      - hfm-db-data:/var/lib/mysql
+      - family_kas-db-data:/var/lib/mysql
 
   api:
     build: .
-    container_name: hfm-api
+    container_name: family_kas-api
     restart: always
     ports:
       - "8080:8080"
     environment:
       - DB_HOST=db
       - DB_PORT=3306
-      - DB_USER=hfm_user
-      - DB_PASSWORD=hfm_password
-      - DB_NAME=home_finance_manager
+      - DB_USER=family_kas_user
+      - DB_PASSWORD=family_kas_password
+      - DB_NAME=family_kas
       - JWT_SECRET=supersecretjwtkeyforhomefinance123!
       - JWT_REFRESH_SECRET=supersecretrefreshjwtkeyforhomefinance123!
     depends_on:
       - db
 
 volumes:
-  hfm-db-data:
+  family_kas-db-data:

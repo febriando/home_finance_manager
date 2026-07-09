@@ -27,6 +27,11 @@ type User struct {
 	Email          string `json:"email"`
 	Role           string `json:"role"`
 	ProfilePicture string `json:"profile_picture"`
+	IsVerified     bool   `json:"is_verified"`
+}
+
+type GoogleLoginRequest struct {
+	TokenId string `json:"token_id" binding:"required"`
 }
 
 type UpdateProfileRequest struct {

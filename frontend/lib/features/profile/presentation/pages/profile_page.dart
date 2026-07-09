@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:home_finance_manager/core/network/api_client.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
-import 'package:home_finance_manager/features/authentication/presentation/providers/auth_provider.dart';
+import 'package:family_kas/core/network/api_client.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
+import 'package:family_kas/features/authentication/presentation/providers/auth_provider.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -131,7 +131,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('HFM - Profil')),
+      appBar: AppBar(title: const Text('Profil')),
       drawer: const AppDrawer(currentRoute: '/profile'),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),

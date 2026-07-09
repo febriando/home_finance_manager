@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:home_finance_manager/core/storage/local_storage.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
+import 'package:family_kas/core/storage/local_storage.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -74,7 +74,7 @@ class _SettingPageState extends State<SettingPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('HFM - Pengaturan')),
+      appBar: AppBar(title: const Text('Pengaturan')),
       drawer: const AppDrawer(currentRoute: '/settings'),
       body: Center(
         child: Container(

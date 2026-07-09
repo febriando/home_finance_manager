@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:home_finance_manager/features/category/data/models/category_model.dart';
+import 'package:family_kas/features/category/data/models/category_model.dart';
 
 part 'budget_model.freezed.dart';
 part 'budget_model.g.dart';

@@ -27,6 +27,8 @@ mixin _$UserModel {
   String get role => throw _privateConstructorUsedError;
   @JsonKey(name: 'profile_picture')
   String? get profilePicture => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_verified')
+  bool get isVerified => throw _privateConstructorUsedError;
 
   /// Serializes this UserModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -49,6 +51,7 @@ abstract class $UserModelCopyWith<$Res> {
     String email,
     String role,
     @JsonKey(name: 'profile_picture') String? profilePicture,
+    @JsonKey(name: 'is_verified') bool isVerified,
   });
 }
 
@@ -72,6 +75,7 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
     Object? email = null,
     Object? role = null,
     Object? profilePicture = freezed,
+    Object? isVerified = null,
   }) {
     return _then(
       _value.copyWith(
@@ -95,6 +99,10 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
                 ? _value.profilePicture
                 : profilePicture // ignore: cast_nullable_to_non_nullable
                       as String?,
+            isVerified: null == isVerified
+                ? _value.isVerified
+                : isVerified // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -116,6 +124,7 @@ abstract class _$$UserModelImplCopyWith<$Res>
     String email,
     String role,
     @JsonKey(name: 'profile_picture') String? profilePicture,
+    @JsonKey(name: 'is_verified') bool isVerified,
   });
 }
 
@@ -138,6 +147,7 @@ class __$$UserModelImplCopyWithImpl<$Res>
     Object? email = null,
     Object? role = null,
     Object? profilePicture = freezed,
+    Object? isVerified = null,
   }) {
     return _then(
       _$UserModelImpl(
@@ -161,6 +171,10 @@ class __$$UserModelImplCopyWithImpl<$Res>
             ? _value.profilePicture
             : profilePicture // ignore: cast_nullable_to_non_nullable
                   as String?,
+        isVerified: null == isVerified
+            ? _value.isVerified
+            : isVerified // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -175,6 +189,7 @@ class _$UserModelImpl implements _UserModel {
     required this.email,
     required this.role,
     @JsonKey(name: 'profile_picture') this.profilePicture,
+    @JsonKey(name: 'is_verified') this.isVerified = false,
   });
 
   factory _$UserModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -191,10 +206,13 @@ class _$UserModelImpl implements _UserModel {
   @override
   @JsonKey(name: 'profile_picture')
   final String? profilePicture;
+  @override
+  @JsonKey(name: 'is_verified')
+  final bool isVerified;
 
   @override
   String toString() {
-    return 'UserModel(id: $id, name: $name, email: $email, role: $role, profilePicture: $profilePicture)';
+    return 'UserModel(id: $id, name: $name, email: $email, role: $role, profilePicture: $profilePicture, isVerified: $isVerified)';
   }
 
   @override
@@ -207,13 +225,22 @@ class _$UserModelImpl implements _UserModel {
             (identical(other.email, email) || other.email == email) &&
             (identical(other.role, role) || other.role == role) &&
             (identical(other.profilePicture, profilePicture) ||
-                other.profilePicture == profilePicture));
+                other.profilePicture == profilePicture) &&
+            (identical(other.isVerified, isVerified) ||
+                other.isVerified == isVerified));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, email, role, profilePicture);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    email,
+    role,
+    profilePicture,
+    isVerified,
+  );
 
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.
@@ -236,6 +263,7 @@ abstract class _UserModel implements UserModel {
     required final String email,
     required final String role,
     @JsonKey(name: 'profile_picture') final String? profilePicture,
+    @JsonKey(name: 'is_verified') final bool isVerified,
   }) = _$UserModelImpl;
 
   factory _UserModel.fromJson(Map<String, dynamic> json) =
@@ -252,6 +280,9 @@ abstract class _UserModel implements UserModel {
   @override
   @JsonKey(name: 'profile_picture')
   String? get profilePicture;
+  @override
+  @JsonKey(name: 'is_verified')
+  bool get isVerified;
 
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.

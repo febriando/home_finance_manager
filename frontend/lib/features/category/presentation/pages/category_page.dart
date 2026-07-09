@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_finance_manager/core/network/api_client.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/widgets/app_drawer.dart';
+import 'package:family_kas/core/network/api_client.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/widgets/app_drawer.dart';
 
 class CategoryPage extends StatefulWidget {
   const CategoryPage({super.key});
@@ -258,7 +258,7 @@ class _CategoryPageState extends State<CategoryPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('HFM - Kategori')),
+      appBar: AppBar(title: const Text('Kategori')),
       drawer: const AppDrawer(currentRoute: '/categories'),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showForm(),

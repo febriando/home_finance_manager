@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:home_finance_manager/core/network/api_endpoints.dart';
-import 'package:home_finance_manager/core/network/sync_interceptor.dart';
-import 'package:home_finance_manager/core/storage/secure_storage.dart';
+import 'package:family_kas/core/network/api_endpoints.dart';
+import 'package:family_kas/core/network/sync_interceptor.dart';
+import 'package:family_kas/core/storage/secure_storage.dart';
 
 class ApiClient {
   ApiClient._privateConstructor() {

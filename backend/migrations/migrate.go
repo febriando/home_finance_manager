@@ -18,6 +18,7 @@ func AutoMigrate(db *gorm.DB) {
 		&entity.Budget{},
 		&entity.Saving{},
 		&entity.Notification{},
+		&entity.SmtpSetting{},
 	)
 	if err != nil {
 		log.Fatalf("Migration failed: %v", err)

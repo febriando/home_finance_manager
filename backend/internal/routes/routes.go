@@ -15,6 +15,7 @@ func SetupRouter(
 	budgetHandler *handler.BudgetHandler,
 	savingHandler *handler.SavingHandler,
 	dashboardHandler *handler.DashboardHandler,
+	adminHandler *handler.AdminHandler,
 ) *gin.Engine {
 	r := gin.New()
 
@@ -134,6 +135,19 @@ func SetupRouter(
 			auth.POST("/register", authHandler.Register)
 			auth.POST("/login", authHandler.Login)
 			auth.POST("/refresh", authHandler.RefreshToken)
+			auth.POST("/google", authHandler.GoogleLogin)
+			auth.GET("/verify-email", authHandler.VerifyEmail)
+		}
+
+		// Admin routes (CMS dashboard backend)
+		admin := api.Group("/admin")
+		admin.Use(middleware.AuthMiddleware(), middleware.RoleMiddleware("superadmin"))
+		{
+			admin.GET("/stats", adminHandler.GetStats)
+			admin.GET("/users", adminHandler.ListUsers)
+			admin.POST("/users/:id/role", adminHandler.ChangeUserRole)
+			admin.GET("/smtp", adminHandler.GetSMTPSettings)
+			admin.POST("/smtp", adminHandler.SaveSMTPSettings)
 		}
 
 		// Protected routes
@@ -145,6 +159,7 @@ func SetupRouter(
 			protected.PUT("/profile", authHandler.UpdateProfile)
 			protected.PUT("/profile/password", authHandler.ChangePassword)
 			protected.POST("/profile/avatar", authHandler.UploadAvatar)
+			protected.POST("/auth/resend-verification", authHandler.ResendVerification)
 
 			// Dashboard & Reports
 			protected.GET("/dashboard", dashboardHandler.GetDashboard)
