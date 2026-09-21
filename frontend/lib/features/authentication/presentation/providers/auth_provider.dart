@@ -106,7 +106,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<bool> loginWithGoogle() async {
     state = state.copyWith(isLoading: true);
     try {
-      final googleSignIn = GoogleSignIn();
+      const serverClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+      final googleSignIn = GoogleSignIn(
+        serverClientId: serverClientId.isNotEmpty ? serverClientId : null,
+      );
       final googleUser = await googleSignIn.signIn();
       if (googleUser == null) {
         state = state.copyWith(isLoading: false);

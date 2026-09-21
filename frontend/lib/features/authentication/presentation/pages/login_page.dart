@@ -226,7 +226,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                     ),
                     icon: Image.network(
-                      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/24px-Google_%22G%22_logo.svg.png',
+                      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/960px-Google_%22G%22_logo.svg.png',
                       height: 18,
                     ),
                     label: const Text(

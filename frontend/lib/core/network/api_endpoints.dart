@@ -1,10 +1,25 @@
+import 'package:flutter/foundation.dart';
+
 class ApiEndpoints {
   ApiEndpoints._();
 
   // For Android emulator, use 10.0.2.2 instead of localhost.
   // For physical devices, use your computer's local IP address (e.g., 192.168.x.x).
-  static const String host = 'https://familykas.fmanik.com';
-  static const String baseUrl = '$host/api/v1';
+  static String get host {
+    const apiHostEnv = String.fromEnvironment('API_HOST');
+    if (apiHostEnv.isNotEmpty) {
+      return apiHostEnv;
+    }
+    
+    // Auto-detect local development environment in debug mode
+    if (kDebugMode) {
+      return 'http://192.168.10.116:8080';
+    }
+    
+    return 'https://familykas.fmanik.com';
+  }
+
+  static String get baseUrl => '$host/api/v1';
 
   // Auth
   static const String register = '/auth/register';

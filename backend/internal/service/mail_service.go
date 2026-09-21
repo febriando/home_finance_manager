@@ -5,8 +5,11 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"net"
 	"net/smtp"
+	"time"
 
+	"backend/config"
 	"backend/database"
 	"backend/internal/entity"
 )
@@ -35,7 +38,7 @@ func (s *mailService) SendVerificationEmail(toEmail, toName, token string) error
 	}
 
 	// 2. Prepare verification link
-	verifyUrl := fmt.Sprintf("https://familykas.fmanik.com/api/v1/auth/verify-email?token=%s", token)
+	verifyUrl := fmt.Sprintf("%s/api/v1/auth/verify-email?token=%s", config.AppConfig.AppUrl, token)
 
 	// 3. Compose email headers & body
 	subject := "Subject: Verifikasi Akun FamilyKas\r\n"
@@ -66,8 +69,9 @@ func (s *mailService) SendVerificationEmail(toEmail, toName, token string) error
 </body>
 </html>`, toName, verifyUrl, verifyUrl, verifyUrl)
 
-	msg := []byte(fmt.Sprintf("To: %s\r\nFrom: %s <%s>\r\n%s%s%s", 
-		toEmail, settings.SenderName, settings.SenderEmail, subject, mime, body))
+	messageId := fmt.Sprintf("Message-ID: <%d.%s@familykas.local>\r\n", time.Now().UnixNano(), token)
+	msg := []byte(fmt.Sprintf("To: %s\r\nFrom: %s <%s>\r\n%s%s%s%s", 
+		toEmail, settings.SenderName, settings.SenderEmail, messageId, subject, mime, body))
 
 	// 4. Send Email using Net/SMTP
 	err = sendEmailRobust(settings.Host, settings.Port, settings.Username, settings.Password, settings.SenderEmail, toEmail, msg)
@@ -81,7 +85,11 @@ func (s *mailService) SendVerificationEmail(toEmail, toName, token string) error
 
 func sendEmailRobust(host string, port int, username, password, from, to string, msg []byte) error {
 	addr := fmt.Sprintf("%s:%d", host, port)
-	auth := smtp.PlainAuth("", username, password, host)
+	
+	var auth smtp.Auth
+	if username != "" {
+		auth = smtp.PlainAuth("", username, password, host)
+	}
 
 	if port == 465 {
 		// SSL/TLS connection
@@ -102,8 +110,10 @@ func sendEmailRobust(host string, port int, username, password, from, to string,
 		}
 		defer c.Close()
 
-		if err = c.Auth(auth); err != nil {
-			return err
+		if auth != nil {
+			if err = c.Auth(auth); err != nil {
+				return err
+			}
 		}
 
 		if err = c.Mail(from); err != nil {
@@ -132,37 +142,50 @@ func sendEmailRobust(host string, port int, username, password, from, to string,
 		return c.Quit()
 	} else {
 		// Standard STARTTLS connection
-		// Set connection timeout
-		dialer := &tls.Dialer{
-			Config: &tls.Config{
-				InsecureSkipVerify: true,
-				ServerName:         host,
-			},
+		conn, err := net.Dial("tcp", addr)
+		if err != nil {
+			return err
 		}
-		
-		conn, err := dialer.Dial("tcp", addr)
-		if err == nil {
-			// TLS dial worked
-			defer conn.Close()
-			c, err := smtp.NewClient(conn, host)
-			if err == nil {
-				defer c.Close()
-				if err = c.Auth(auth); err == nil {
-					if err = c.Mail(from); err == nil {
-						if err = c.Rcpt(to); err == nil {
-							w, err := c.Data()
-							if err == nil {
-								_, _ = w.Write(msg)
-								_ = w.Close()
-								return c.Quit()
-							}
-						}
-					}
-				}
+		defer conn.Close()
+
+		c, err := smtp.NewClient(conn, host)
+		if err != nil {
+			return err
+		}
+		defer c.Close()
+
+		tlsconfig := &tls.Config{
+			InsecureSkipVerify: true,
+			ServerName:         host,
+		}
+		if err = c.StartTLS(tlsconfig); err != nil {
+			return err
+		}
+
+		if auth != nil {
+			if err = c.Auth(auth); err != nil {
+				return err
 			}
 		}
 
-		// Fallback to basic net/smtp SendMail
-		return smtp.SendMail(addr, auth, from, []string{to}, msg)
+		if err = c.Mail(from); err != nil {
+			return err
+		}
+		if err = c.Rcpt(to); err != nil {
+			return err
+		}
+		w, err := c.Data()
+		if err != nil {
+			return err
+		}
+		_, err = w.Write(msg)
+		if err != nil {
+			return err
+		}
+		err = w.Close()
+		if err != nil {
+			return err
+		}
+		return c.Quit()
 	}
 }

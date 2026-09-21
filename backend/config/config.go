@@ -10,6 +10,7 @@ import (
 
 type Config struct {
 	Port                     string
+	AppUrl                   string
 	DBHost                   string
 	DBPort                   string
 	DBUser                   string
@@ -39,6 +40,7 @@ func LoadConfig() {
 
 	AppConfig = &Config{
 		Port:                     getEnv("PORT", "8080"),
+		AppUrl:                   getEnv("APP_URL", "http://localhost:8080"),
 		DBHost:                   getEnv("DB_HOST", "localhost"),
 		DBPort:                   getEnv("DB_PORT", "3306"),
 		DBUser:                   getEnv("DB_USER", "family_kas_user"),

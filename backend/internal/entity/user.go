@@ -11,7 +11,7 @@ type User struct {
 	ProfilePicture    string    `gorm:"type:varchar(255)" json:"profile_picture"`
 	IsVerified        bool      `gorm:"type:tinyint(1);default:0" json:"is_verified"`
 	VerificationToken string    `gorm:"type:varchar(255)" json:"-"`
-	GoogleID          *string   `gorm:"type:varchar(255);uniqueIndex" json:"google_id"`
+	GoogleID          *string   `gorm:"type:varchar(191);uniqueIndex" json:"google_id"`
 	CreatedAt         time.Time `json:"created_at"`
 	UpdatedAt         time.Time `json:"updated_at"`
 }
